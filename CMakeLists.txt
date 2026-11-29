@@ -45,6 +45,7 @@ qt_add_qml_module(QComponentsproj
     CpuRenderedImage.hpp
     GpuRenderedImage.hpp
     ImageNode.hpp
+    TitleBar.hpp
 
     DEPENDENCIES
     QtQuick

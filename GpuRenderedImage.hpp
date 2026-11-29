@@ -38,7 +38,7 @@ public:
     }
 protected:
     QSGNode* updatePaintNode(QSGNode* node, UpdatePaintNodeData *updatePaintNodeData )override{
-        tmr.start();
+        // tmr.start();
 
 #ifdef EXPERIMENTAL_USAGE
         if(! node)node = new QSGNode();
@@ -60,8 +60,8 @@ protected:
         // Q_ImageNode* texnode = static_cast<Q_ImageNode*>(node);
         // node->set
 
-        qDebug()<< tmr.nsecsElapsed();
-        tmr.invalidate();
+        // qDebug()<< tmr.nsecsElapsed();
+        // tmr.invalidate();
 #ifdef EXPERIMENTAL_USAGE
         return node;
 #else
