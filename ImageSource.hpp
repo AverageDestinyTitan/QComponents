@@ -53,7 +53,6 @@ public:
     }
 
     void setFileName(const QString& other){
-        m_filename.clear();
         m_filename = other;
     }
 
@@ -66,7 +65,8 @@ public:
             delete this->m_resourcePathptr;
             this -> m_resourcePathptr = new QString(path);
             m_resourcePath = m_resourcePathptr->left(m_resourcePathptr->lastIndexOf("\\")  + 1);
-            m_resourcePathptr ->clear();
+            delete m_resourcePathptr;
+            m_resourcePathptr = nullptr;
             qDebug() << "EVAL RESOURCE PATH: "<< m_resourcePath;
         });
 
