@@ -14,9 +14,9 @@ Rectangle{
 
       QtObject{
             id: __vars;
-            property string unitstr : "x";
+            // property string unitstr : "x";
             property real currentVal: 0.0;
-            property string finalVal: rootrect.currentvalue + __vars.unitstr;
+            property string finalVal: rootrect.currentvalue;
       }
 
       property int textWidth: Math.round(rootrect.width * 0.8);
@@ -55,17 +55,10 @@ Rectangle{
       }
 
       function setValue_STR(val : string) : void{
-            let val_f = parseFloat(val.replace(__vars.unitstr, ""));
+            let val_f = parseFloat(val);
             if(val_f >= rootrect.max){ val_f = rootrect.max; }
             else if(val_f <= rootrect.min){ val_f = rootrect.min; }
             else{ __vars.currentVal = val_f; }
-      }
-
-
-
-      function setUnit(unitstring : string) : void{
-            if(unitstring.length > 3){ __vars.unitstr = unitstring.slice(0, 3); }
-            else{__vars.unitstr = unitstring;}
       }
 
       //SCROLL HANDLER:
